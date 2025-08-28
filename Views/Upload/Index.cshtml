@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Excel 上傳";
+}
+
+<h1>上傳 Excel 檔案</h1>
+
+<form asp-controller="Upload" asp-action="UploadExcelFile" method="post" enctype="multipart/form-data">
+    <div>
+        <label for="file">選擇 Excel 檔案：</label>
+        <input type="file" name="file" id="file" class="form-control" accept=".xlsx" required />
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">上傳</button>
+</form>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info mt-3">
+        @TempData["Message"]
+    </div>
+}
